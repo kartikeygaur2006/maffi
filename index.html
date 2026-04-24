@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>I'm Sorry!</title>
+    <title>For Chinnu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
     <style>
         body {
             margin: 0;
@@ -12,85 +13,98 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #ffe6e6; /* Soft pastel pink */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f3; /* Very soft pastel pink */
+            font-family: 'Nunito', sans-serif;
             text-align: center;
-            overflow: hidden; /* Prevents scrollbars when the button moves */
+            overflow: hidden;
         }
 
         .container {
             background: white;
             padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-radius: 30px;
+            box-shadow: 0 15px 25px rgba(255, 182, 193, 0.4);
             position: relative;
-            max-width: 400px;
+            max-width: 450px;
             z-index: 10;
         }
 
+        .gif-container img {
+            width: 200px;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
         h1 {
-            color: #ff4d4d;
+            color: #ff4d6d;
             margin-bottom: 10px;
+            font-size: 28px;
         }
 
         p {
-            color: #555;
-            font-size: 18px;
+            color: #590d22;
+            font-size: 19px;
             line-height: 1.5;
             margin-bottom: 30px;
         }
 
         .buttons {
             position: relative;
-            height: 50px;
+            height: 60px;
             display: flex;
             justify-content: center;
             gap: 20px;
+            align-items: center;
         }
 
         button {
+            font-family: 'Nunito', sans-serif;
             font-size: 18px;
-            padding: 10px 30px;
+            padding: 12px 35px;
             border: none;
-            border-radius: 25px;
+            border-radius: 30px;
             cursor: pointer;
-            font-weight: bold;
-            transition: transform 0.2s ease;
+            font-weight: 800;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
         #yesBtn {
-            background-color: #ff4d4d;
+            background-color: #ff4d6d;
             color: white;
-            box-shadow: 0 4px 10px rgba(255, 77, 77, 0.4);
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
         }
 
         #yesBtn:hover {
             transform: scale(1.1);
+            background-color: #ff758f;
         }
 
         #noBtn {
-            background-color: #e0e0e0;
-            color: #333;
-            transition: top 0.2s ease, left 0.2s ease; /* Smooth running away */
+            background-color: #ffe5ec;
+            color: #ff4d6d;
+            position: absolute;
+            right: 20px;
+            transition: top 0.2s ease, left 0.2s ease;
         }
 
         #successMessage {
             display: none;
-            color: #ff4d4d;
         }
 
         /* Falling Hearts Animation */
         .heart {
             position: absolute;
-            font-size: 24px;
-            color: #ff4d4d;
+            font-size: 28px;
+            color: #ff4d6d;
             animation: fall linear forwards;
             z-index: 1;
+            user-select: none;
         }
 
         @keyframes fall {
             to {
-                transform: translateY(100vh);
+                transform: translateY(100vh) rotate(360deg);
             }
         }
     </style>
@@ -98,18 +112,26 @@
 <body>
 
     <div class="container" id="mainContainer">
-        <h1>I'm So Sorry! 🥺</h1>
-        <p>I know I messed up, and I hate seeing you upset. You mean the world to me. Will you please forgive me?</p>
+        <div class="gif-container">
+            <img src="https://media.tenor.com/efhw1hA6m6AAAAAj/tkthao219-bubududu.gif" alt="Cute begging bear">
+        </div>
+        
+        <h1>We only have 3 days left! 🥺</h1>
+        <p>Let's spend them together, Chinnu. I don't want to waste a single second when I could be spending it with you.</p>
         
         <div class="buttons">
-            <button id="yesBtn">Yes ❤️</button>
-            <button id="noBtn">No 💔</button>
+            <button id="yesBtn">Yes! ❤️</button>
+            <button id="noBtn">No way</button>
         </div>
     </div>
 
     <div class="container" id="successMessage">
-        <h1>Yay! I love you! ❤️</h1>
-        <p>Thank you for forgiving me. I promise to do better and make it up to you! Can I take you out for food now? 🍕🍔</p>
+        <div class="gif-container">
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Bears kissing and hugging">
+        </div>
+        
+        <h1>Yay! I can't wait! ❤️</h1>
+        <p>Get ready, Chinnu! These are going to be the best 3 days ever. I love you!</p>
     </div>
 
     <script>
@@ -118,16 +140,22 @@
         const mainContainer = document.getElementById('mainContainer');
         const successMessage = document.getElementById('successMessage');
 
-        // Make the "No" button run away on hover
-        noBtn.addEventListener('mouseover', () => {
-            // Calculate random positions within the window
-            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
-            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+        // Make the "No" button run away on mouse enter or touch
+        const moveButton = () => {
+            // Calculate safe boundaries so the button doesn't go off-screen
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
             
             noBtn.style.position = 'fixed';
             noBtn.style.left = `${Math.max(10, x)}px`;
             noBtn.style.top = `${Math.max(10, y)}px`;
-        });
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton); // For mobile phones
 
         // What happens when she clicks "Yes"
         yesBtn.addEventListener('click', () => {
@@ -136,7 +164,7 @@
             createHearts();
         });
 
-        // Function to create a rain of falling hearts
+        // Function to create a continuous rain of falling hearts
         function createHearts() {
             setInterval(() => {
                 const heart = document.createElement('div');
@@ -144,14 +172,14 @@
                 heart.innerHTML = '❤️';
                 heart.style.left = Math.random() * 100 + 'vw';
                 heart.style.top = '-5vh';
-                heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // Random fall speed
+                heart.style.animationDuration = Math.random() * 2 + 2 + 's'; // Random fall speed
                 document.body.appendChild(heart);
 
-                // Remove heart after it falls off screen to keep the page running smoothly
+                // Clean up hearts after they fall
                 setTimeout(() => {
                     heart.remove();
-                }, 5000);
-            }, 300); // Generates a new heart every 0.3 seconds
+                }, 4000);
+            }, 250); // Generates a new heart slightly faster now
         }
     </script>
 </body>
