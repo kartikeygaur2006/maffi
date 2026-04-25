@@ -13,24 +13,31 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #fff0f3; /* Very soft pastel pink */
+            background-color: #fff0f3;
             font-family: 'Nunito', sans-serif;
             text-align: center;
             overflow: hidden;
         }
 
-        .container {
+        /* Container styles for the "pages" */
+        .page {
             background: white;
             padding: 40px;
             border-radius: 30px;
             box-shadow: 0 15px 25px rgba(255, 182, 193, 0.4);
-            position: relative;
             max-width: 450px;
             z-index: 10;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Make Page 1 visible first */
+        #page1 {
+            display: block;
         }
 
         .gif-container img {
-            width: 200px;
+            width: 220px;
             height: auto;
             border-radius: 15px;
             margin-bottom: 20px;
@@ -38,7 +45,7 @@
 
         h1 {
             color: #ff4d6d;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             font-size: 28px;
         }
 
@@ -69,13 +76,13 @@
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        #yesBtn {
+        .primary-btn {
             background-color: #ff4d6d;
             color: white;
             box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
         }
 
-        #yesBtn:hover {
+        .primary-btn:hover {
             transform: scale(1.1);
             background-color: #ff758f;
         }
@@ -88,8 +95,10 @@
             transition: top 0.2s ease, left 0.2s ease;
         }
 
-        #successMessage {
-            display: none;
+        /* Smooth fade in animation for page transitions */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* Falling Hearts Animation */
@@ -111,38 +120,53 @@
 </head>
 <body>
 
-    <div class="container" id="mainContainer">
+    <div class="page" id="page1">
         <div class="gif-container">
-            <img src="https://media.tenor.com/efhw1hA6m6AAAAAj/tkthao219-bubududu.gif" alt="Cute begging bear">
+            <img src="https://media.tenor.com/y1vK9H2Y_s8AAAAi/bubu-dudu.gif" alt="Curious Bear">
         </div>
-        
+        <h1>Hey Chinnu... ✨</h1>
+        <p>I have a very, very important question to ask you. Are you ready?</p>
+        <button class="primary-btn" id="nextBtn">I'm ready!</button>
+    </div>
+
+    <div class="page" id="page2">
+        <div class="gif-container">
+            <img src="https://media.tenor.com/efhw1hA6m6AAAAAj/tkthao219-bubududu.gif" alt="Asking Bear">
+        </div>
         <h1>We only have 3 days left! 🥺</h1>
         <p>Let's spend them together, Chinnu. I don't want to waste a single second when I could be spending it with you.</p>
-        
         <div class="buttons">
-            <button id="yesBtn">Yes! ❤️</button>
+            <button class="primary-btn" id="yesBtn">Yes! ❤️</button>
             <button id="noBtn">No way</button>
         </div>
     </div>
 
-    <div class="container" id="successMessage">
+    <div class="page" id="page3">
         <div class="gif-container">
-            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Bears kissing and hugging">
+            <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Kissing Bears">
         </div>
-        
         <h1>Yay! I can't wait! ❤️</h1>
         <p>Get ready, Chinnu! These are going to be the best 3 days ever. I love you!</p>
     </div>
 
     <script>
-        const noBtn = document.getElementById('noBtn');
+        // Get all the elements
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const page3 = document.getElementById('page3');
+        
+        const nextBtn = document.getElementById('nextBtn');
         const yesBtn = document.getElementById('yesBtn');
-        const mainContainer = document.getElementById('mainContainer');
-        const successMessage = document.getElementById('successMessage');
+        const noBtn = document.getElementById('noBtn');
 
-        // Make the "No" button run away on mouse enter or touch
+        // Transition from Page 1 to Page 2
+        nextBtn.addEventListener('click', () => {
+            page1.style.display = 'none';
+            page2.style.display = 'block';
+        });
+
+        // The sneaky "No" button logic on Page 2
         const moveButton = () => {
-            // Calculate safe boundaries so the button doesn't go off-screen
             const maxX = window.innerWidth - noBtn.offsetWidth - 20;
             const maxY = window.innerHeight - noBtn.offsetHeight - 20;
             
@@ -155,16 +179,16 @@
         };
 
         noBtn.addEventListener('mouseover', moveButton);
-        noBtn.addEventListener('touchstart', moveButton); // For mobile phones
+        noBtn.addEventListener('touchstart', moveButton);
 
-        // What happens when she clicks "Yes"
+        // Transition from Page 2 to Page 3
         yesBtn.addEventListener('click', () => {
-            mainContainer.style.display = 'none';
-            successMessage.style.display = 'block';
+            page2.style.display = 'none';
+            page3.style.display = 'block';
             createHearts();
         });
 
-        // Function to create a continuous rain of falling hearts
+        // The Heart Rain effect for Page 3
         function createHearts() {
             setInterval(() => {
                 const heart = document.createElement('div');
@@ -172,14 +196,13 @@
                 heart.innerHTML = '❤️';
                 heart.style.left = Math.random() * 100 + 'vw';
                 heart.style.top = '-5vh';
-                heart.style.animationDuration = Math.random() * 2 + 2 + 's'; // Random fall speed
+                heart.style.animationDuration = Math.random() * 2 + 2 + 's';
                 document.body.appendChild(heart);
 
-                // Clean up hearts after they fall
                 setTimeout(() => {
                     heart.remove();
                 }, 4000);
-            }, 250); // Generates a new heart slightly faster now
+            }, 250);
         }
     </script>
 </body>
